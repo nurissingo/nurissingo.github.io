@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
+  initHeaderScroll();
   initActiveLinks();
   initContactForm();
 });
@@ -26,6 +27,18 @@ function initNavigation() {
   document.addEventListener('click', (event) => {
     if (!toggle.contains(event.target) && !links.contains(event.target)) close();
   });
+}
+
+function initHeaderScroll() {
+  const header = document.getElementById('header');
+  if (!header) return;
+
+  const update = () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  };
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
 }
 
 function initActiveLinks() {
@@ -75,7 +88,7 @@ function initContactForm() {
     const errorEl = document.getElementById(`${fieldId}Error`);
     const input = document.getElementById(fieldId);
     if (errorEl) errorEl.textContent = message;
-    input.classList.toggle('is-invalid', Boolean(message));
+    input.classList.toggle('error', Boolean(message));
   };
 
   const validateField = (fieldId) => {
